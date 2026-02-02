@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshDirect Food Distributors - Direct to Customer Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --accent-orange: #ff6b35;
+            --cream: #fdfbf7;
+            --dark-text: #1a1a1a;
+            --light-gray: #f4f1ec;
+            --border-color: #e0ddd8;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .header-top {
+            background: var(--primary-green);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-green);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--dark-text);
+            transition: transform 0.2s, color 0.3s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            color: var(--accent-orange);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-orange);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #1a3008 100%);
+            color: white;
+            padding: 100px 6% 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="800" cy="200" r="300" fill="rgba(255,255,255,0.03)"/><circle cx="900" cy="600" r="200" fill="rgba(255,255,255,0.02)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            max-width: 700px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 18px 45px;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-green);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 6%;
+            background: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--light-gray);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--accent-orange);
+            background: white;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--primary-green);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 6%;
+            background: var(--light-gray);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: var(--accent-orange);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .add-to-cart-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--accent-orange);
+            transform: scale(1.05);
+        }
+
+        /* Logistics Customization */
+        .logistics {
+            padding: 100px 6%;
+            background: white;
+        }
+
+        .logistics-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .logistics-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #1a3008 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .logistics-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            color: var(--primary-green);
+        }
+
+        .logistics-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .logistics-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .logistics-option:hover {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+        .option-icon {
+            font-size: 28px;
+            color: var(--accent-orange);
+        }
+
+        .option-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .option-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 6%;
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: var(--accent-orange);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 6%;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #d45428 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 6% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo span {
+            color: var(--accent-orange);
+        }
+
+        .footer-description {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .team-member:hover .member-icon {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(45, 80, 22, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .logistics-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            🚚 Free Delivery on Orders Over $150 | Same-Day Delivery Available
+        </div>
+        <nav>
+            <div class="logo">Fresh<span>Direct</span></div>
+            <ul class="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#logistics">Delivery Options</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn">🔍</button>
+                <button class="icon-btn">👤</button>
+                <button class="icon-btn">
+                    🛒
+                    <span class="cart-count">3</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Fresh Food Delivered to Your Doorstep</h1>
+            <p>Premium quality produce, dairy, and specialty foods from trusted local suppliers. Customize your delivery schedule and preferences with our flexible logistics platform.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Shop Now</a>
+                <a href="#logistics" class="btn-secondary">Learn About Delivery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2 class="section-title">Why Choose FreshDirect?</h2>
+        <p class="section-subtitle">Experience the future of food distribution with our innovative direct-to-customer platform</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Premium Quality</h3>
+                <p>Hand-selected fresh produce, dairy, and specialty foods from verified local suppliers with full traceability.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Custom Delivery</h3>
+                <p>Choose your delivery time slots, pickup points, or special delivery instructions tailored to your schedule.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Secure Payments</h3>
+                <p>Multiple payment options with enterprise-grade security and encryption for complete peace of mind.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Order Tracking</h3>
+                <p>Real-time order tracking from warehouse to your door with live delivery updates and notifications.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">♻️</div>
+                <h3>Sustainability</h3>
+                <p>Optimized delivery routes reduce emissions. Eco-friendly packaging and local sourcing prioritized.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Recommendations</h3>
+                <p>AI-powered product recommendations based on your order history and dietary preferences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Fresh from our suppliers to your table</p>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    🥬
+                    <span class="product-badge">Fresh</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Produce</div>
+                    <h3 class="product-name">Organic Mixed Greens</h3>
+                    <p class="product-description">Fresh organic salad mix with baby spinach, arugula, and romaine lettuce.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$8.99</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    🧀
+                    <span class="product-badge">Local</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dairy</div>
+                    <h3 class="product-name">Artisan Cheese Selection</h3>
+                    <p class="product-description">Curated selection of local artisan cheeses aged to perfection.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$24.99</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    🍅
+                    <span class="product-badge">Seasonal</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Produce</div>
+                    <h3 class="product-name">Heirloom Tomatoes</h3>
+                    <p class="product-description">Vine-ripened heirloom tomatoes in assorted varieties from local farms.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$6.49</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    🥩
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Protein</div>
+                    <h3 class="product-name">Grass-Fed Beef</h3>
+                    <p class="product-description">Premium grass-fed beef cuts from sustainable local ranches.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$18.99</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    🍞
+                    <span class="product-badge">Fresh</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Bakery</div>
+                    <h3 class="product-name">Sourdough Bread</h3>
+                    <p class="product-description">Traditional sourdough baked daily with organic flour and natural starter.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$7.99</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    🥛
+                    <span class="product-badge">Organic</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dairy</div>
+                    <h3 class="product-name">Farm Fresh Milk</h3>
+                    <p class="product-description">Organic whole milk from grass-fed cows at local dairy farms.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$5.99</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logistics Customization -->
+    <section id="logistics" class="logistics">
+        <div class="logistics-content">
+            <div class="logistics-image">
+                🚚
+            </div>
+            <div class="logistics-text">
+                <h2>Flexible Delivery Options Tailored to You</h2>
+                <p>We understand that every customer has unique delivery needs. That's why our platform allows you to customize every aspect of your delivery experience.</p>
+                
+                <div class="logistics-options">
+                    <div class="logistics-option">
+                        <div class="option-icon">📅</div>
+                        <div class="option-content">
+                            <h4>Choose Your Time Slot</h4>
+                            <p>Select from morning, afternoon, or evening delivery windows that fit your schedule.</p>
+                        </div>
+                    </div>
+
+                    <div class="logistics-option">
+                        <div class="option-icon">📍</div>
+                        <div class="option-content">
+                            <h4>Multiple Pickup Points</h4>
+                            <p>Can't be home? Choose from convenient pickup locations near you.</p>
+                        </div>
+                    </div>
+
+                    <div class="logistics-option">
+                        <div class="option-icon">🔔</div>
+                        <div class="option-content">
+                            <h4>Special Instructions</h4>
+                            <p>Add delivery notes, access codes, or preferred drop-off locations.</p>
+                        </div>
+                    </div>
+
+                    <div class="logistics-option">
+                        <div class="option-icon">🔄</div>
+                        <div class="option-content">
+                            <h4>Recurring Deliveries</h4>
+                            <p>Set up automatic weekly or bi-weekly deliveries for your favorite items.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us / Team -->
+    <section id="about" class="about" style="padding: 100px 6%; background: white;">
+        <h2 class="section-title">Meet Our Founders</h2>
+        <p class="section-subtitle">Four passionate entrepreneurs committed to revolutionizing food distribution</p>
+        
+        <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 60px auto 0;">
+            <div class="team-member" style="text-align: center; padding: 30px; background: var(--light-gray); border-radius: 15px; transition: all 0.3s;">
+                <div class="member-icon" style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-green), #3d7020); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; color: white;">👩‍💼</div>
+                <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 10px; color: var(--dark-text);">Mehak Saeed</h3>
+                <p style="color: var(--accent-orange); font-weight: 600; margin-bottom: 15px;">Co-Founder & CEO</p>
+                <p style="color: #666; font-size: 15px; line-height: 1.7;">Leading strategic vision and customer experience innovation for direct-to-customer food distribution.</p>
+            </div>
+
+            <div class="team-member" style="text-align: center; padding: 30px; background: var(--light-gray); border-radius: 15px; transition: all 0.3s;">
+                <div class="member-icon" style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-green), #3d7020); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; color: white;">👨‍💼</div>
+                <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 10px; color: var(--dark-text);">Chris Thomas</h3>
+                <p style="color: var(--accent-orange); font-weight: 600; margin-bottom: 15px;">Co-Founder & COO</p>
+                <p style="color: #666; font-size: 15px; line-height: 1.7;">Overseeing operations, logistics optimization, and supplier relationship management.</p>
+            </div>
+
+            <div class="team-member" style="text-align: center; padding: 30px; background: var(--light-gray); border-radius: 15px; transition: all 0.3s;">
+                <div class="member-icon" style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-green), #3d7020); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; color: white;">👨‍💻</div>
+                <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 10px; color: var(--dark-text);">Alex Moise</h3>
+                <p style="color: var(--accent-orange); font-weight: 600; margin-bottom: 15px;">Co-Founder & CTO</p>
+                <p style="color: #666; font-size: 15px; line-height: 1.7;">Architecting cloud infrastructure, e-commerce platform, and technology innovation.</p>
+            </div>
+
+            <div class="team-member" style="text-align: center; padding: 30px; background: var(--light-gray); border-radius: 15px; transition: all 0.3s;">
+                <div class="member-icon" style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-green), #3d7020); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; color: white;">👨‍💼</div>
+                <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 10px; color: var(--dark-text);">Tyler Kizer</h3>
+                <p style="color: var(--accent-orange); font-weight: 600; margin-bottom: 15px;">Co-Founder & CFO</p>
+                <p style="color: #666; font-size: 15px; line-height: 1.7;">Managing financial strategy, growth planning, and business development initiatives.</p>
+            </div>
+        </div>
+
+        <div class="company-story" style="max-width: 900px; margin: 60px auto 0; text-align: center;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; margin-bottom: 25px; color: var(--primary-green);">Our Story</h3>
+            <p style="font-size: 18px; line-height: 1.8; color: #666; margin-bottom: 20px;">
+                FreshDirect was founded by four entrepreneurs who shared a vision: to eliminate the barriers between quality food suppliers and customers. Frustrated by the limitations of traditional distribution models, Mehak, Chris, Alex, and Tyler combined their expertise in operations, technology, and finance to build a platform that puts customers first.
+            </p>
+            <p style="font-size: 18px; line-height: 1.8; color: #666;">
+                Today, FreshDirect serves thousands of customers across the region, delivering premium quality food with unmatched flexibility and transparency. Our cloud-based platform enables direct ordering, customizable logistics, and real-time tracking—transforming how food reaches your table.
+            </p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title" style="color: white;">What Our Customers Say</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Join thousands of satisfied customers across the region</p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"The quality of produce is outstanding! The delivery customization makes it so easy to fit into my busy schedule. Highly recommend!"</p>
+                <div class="testimonial-author">Sarah Johnson</div>
+                <div class="testimonial-role">Restaurant Owner</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"FreshDirect has transformed how we order supplies for our café. The real-time tracking and reliable delivery windows are game-changers."</p>
+                <div class="testimonial-author">Michael Chen</div>
+                <div class="testimonial-role">Café Manager</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Love the flexibility! Being able to choose pickup points near my work has saved me so much time. The platform is incredibly user-friendly."</p>
+                <div class="testimonial-author">Emily Rodriguez</div>
+                <div class="testimonial-role">Small Business Owner</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Ready to Experience Fresh Direct?</h2>
+        <p>Start your first order today and discover the convenience of direct-to-customer food distribution</p>
+        <a href="#products" class="btn-primary" style="background: white; color: var(--accent-orange); margin-top: 10px;">Create Your Account</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">Fresh<span>Direct</span></div>
+                <p class="footer-description">
+                    Premium food distributor connecting customers directly with quality local suppliers through innovative logistics technology.
+                </p>
+                <div class="social-icons">
+                    <div class="social-icon">📘</div>
+                    <div class="social-icon">📸</div>
+                    <div class="social-icon">🐦</div>
+                    <div class="social-icon">💼</div>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#products">Browse Products</a></li>
+                    <li><a href="#logistics">Delivery Options</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="/cdn-cgi/l/email-protection#b4dcd1d8d8dbf4d2c6d1c7dcd0ddc6d1d7c09ad7dbd9"><span class="__cf_email__" data-cfemail="472f222b2b2807213522342f232e352224336924282a">[email&#160;protected]</span></a></li>
+                    <li><a href="tel:1-800-FRESH-01">1-800-FRESH-01</a></li>
+                    <li>Mon-Fri: 7am - 8pm</li>
+                    <li>Sat-Sun: 8am - 6pm</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 FreshDirect Food Distributors. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 13px;">Founded by Mehak Saeed, Chris Thomas, Alex Moise, and Tyler Kizer</p>
+            <p style="margin-top: 5px;">Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Simple cart functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const cartCount = document.querySelector('.cart-count');
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                // Visual feedback
+                this.textContent = '✓ Added!';
+                this.style.background = 'var(--accent-orange)';
+                
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.style.background = 'var(--primary-green)';
+                }, 1500);
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+          
